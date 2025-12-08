@@ -12,7 +12,6 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import androidx.navigation3.ui.defaultPopTransitionSpec
 import com.jmarser.nav3tutorial.screen.DetailScreen
 import com.jmarser.nav3tutorial.screen.HomeScreen
 
@@ -32,17 +31,17 @@ fun NavWrapper() {
     NavDisplay(
         backStack = backStack,
         onBack = {
-            backStack.removeLastOrNull()
+            backStack.navigateBack()
         },
         entryProvider = entryProvider {
             entry <Routes.Home> {
                 HomeScreen(){id ->
-                    backStack.add(Routes.Detail(id))
+                    backStack.navigateTo(Routes.Detail(id))
                 }
             }
             entry <Routes.Detail> {key ->
                 DetailScreen(id = key.id){
-                    backStack.removeLastOrNull()
+                    backStack.navigateBack()
                 }
             }
         },
