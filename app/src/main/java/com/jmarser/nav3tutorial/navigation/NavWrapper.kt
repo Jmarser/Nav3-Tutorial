@@ -58,58 +58,13 @@ fun NavWrapper() {
             }
         },
         transitionSpec = {
-            val enterTransition = slideInHorizontally(
-                initialOffsetX = {it},
-                animationSpec = tween(DURATION_MILLIS)
-            ) + scaleIn(
-                initialScale = .7f,
-                animationSpec = tween(DURATION_MILLIS)
-            )
-
-            val exitTransition = slideOutHorizontally(
-                targetOffsetX = { -it },
-                animationSpec = tween(DURATION_MILLIS)
-            ) + scaleOut(
-                targetScale = .7f,
-                animationSpec = tween(DURATION_MILLIS)
-            )
-            enterTransition togetherWith exitTransition
+            myTransitionScreen()
         },
         popTransitionSpec = {
-            val enterTransition = slideInHorizontally(
-                initialOffsetX = {-it},
-                animationSpec = tween(DURATION_MILLIS)
-            ) + scaleIn(
-                initialScale = .7f,
-                animationSpec = tween(DURATION_MILLIS)
-            )
-
-            val exitTransition = slideOutHorizontally(
-                targetOffsetX = { it },
-                animationSpec = tween(DURATION_MILLIS)
-            ) + scaleOut(
-                targetScale = .7f,
-                animationSpec = tween(DURATION_MILLIS)
-            )
-            enterTransition togetherWith exitTransition
+            myTransitionScreen(true)
         },
         predictivePopTransitionSpec = {
-            val enterTransition = slideInHorizontally(
-                initialOffsetX = {-it},
-                animationSpec = tween(DURATION_MILLIS)
-            ) + scaleIn(
-                initialScale = .7f,
-                animationSpec = tween(DURATION_MILLIS)
-            )
-
-            val exitTransition = slideOutHorizontally(
-                targetOffsetX = { it },
-                animationSpec = tween(DURATION_MILLIS)
-            ) + scaleOut(
-                targetScale = .7f,
-                animationSpec = tween(DURATION_MILLIS)
-            )
-            enterTransition togetherWith exitTransition
+           myTransitionScreen(true)
         }
     )
 }
