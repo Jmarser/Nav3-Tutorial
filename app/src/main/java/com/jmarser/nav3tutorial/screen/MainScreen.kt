@@ -29,17 +29,17 @@ fun MainScreen(
 ) {
 
     var selectedTab by rememberSaveable {
-        mutableStateOf<TabRoute>(TabRoute.HomeTab)
+        mutableStateOf<TabRoute>(TabRoute.PlanetTab)
     }
 
     val items = listOf(
-        Triple(TabRoute.HomeTab, "Inicio", Icons.Outlined.Home),
-        Triple(TabRoute.SearchTab, "Buscar", Icons.Outlined.Search),
+        Triple(TabRoute.PlanetTab, "Planetas", Icons.Outlined.Home),
+        Triple(TabRoute.PersonTab, "Personajes", Icons.Outlined.Search),
         Triple(TabRoute.ProfileTab, "Perfil", Icons.Outlined.Person)
     )
 
-    BackHandler(enabled = selectedTab != TabRoute.HomeTab) {
-        selectedTab = TabRoute.HomeTab
+    BackHandler(enabled = selectedTab != TabRoute.PlanetTab) {
+        selectedTab = TabRoute.PlanetTab
     }
 
     Scaffold(

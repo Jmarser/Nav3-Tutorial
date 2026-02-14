@@ -19,18 +19,26 @@ import kotlinx.serialization.Serializable
 sealed interface Routes: NavKey {
 
     @Serializable
+    data object Login: Routes
+
+    @Serializable
+    data object Register: Routes
+
+    @Serializable
     data object MainDashboard : Routes
 
-    // Destino si argumentos.
+    // Rutas para los contenidos de las pestañas
     @Serializable
-    data object Home: Routes
-
-    // Destino con argumentos. El argumento "id" es tipado como String
-    @Serializable
-    data class Detail(val id: String) : Routes
+    data object Person: Routes
 
     @Serializable
-    data object Search : Routes
+    data class PersonDetail(val id: String) : Routes
+
+    @Serializable
+    data object Planet : Routes
+
+    @Serializable
+    data class PlanetDetail(val id: String) : Routes
 
     @Serializable
     data object Profile: Routes
@@ -42,10 +50,10 @@ sealed interface Routes: NavKey {
 sealed interface TabRoute: NavKey, Parcelable{
     @Serializable
     @Parcelize
-    data object HomeTab: TabRoute
+    data object PlanetTab: TabRoute
     @Serializable
     @Parcelize
-    data object SearchTab: TabRoute
+    data object PersonTab: TabRoute
     @Serializable
     @Parcelize
     data object ProfileTab: TabRoute

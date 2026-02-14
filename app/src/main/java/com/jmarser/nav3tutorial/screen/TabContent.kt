@@ -19,8 +19,8 @@ import com.jmarser.nav3tutorial.navigation.navigateTo
 fun TabContent(tab: TabRoute) {
     val tabBackStack: NavBackStack<NavKey> = rememberNavBackStack(
         when (tab) {
-            TabRoute.HomeTab -> Routes.Home
-            TabRoute.SearchTab -> Routes.Search
+            TabRoute.PlanetTab -> Routes.Planet
+            TabRoute.PersonTab -> Routes.Person
             TabRoute.ProfileTab -> Routes.Profile
         }
     )
@@ -33,22 +33,30 @@ fun TabContent(tab: TabRoute) {
             }
         },
         entryProvider = entryProvider {
-            entry<Routes.Home> {
-                HomeScreen { id ->
-                    tabBackStack.navigateTo(Routes.Detail(id))
+            entry<Routes.Planet> {
+                PlanetScreen() { id ->
+                    tabBackStack.navigateTo(Routes.PlanetDetail(id))
                 }
             }
-            entry<Routes.Search> {
-                SearchScreen()
+            entry<Routes.PlanetDetail> { key ->
+                PlanetDetailScreen(id = key.id) {
+                    tabBackStack.navigateBack()
+                }
+            }
+            entry<Routes.Person> {
+                PersonScreen(){id ->
+                    tabBackStack.navigateTo(Routes.PersonDetail(id))
+                }
+            }
+            entry<Routes.PersonDetail> { key ->
+                PersonDetailScreen(id = key.id) {
+                    tabBackStack.navigateBack()
+                }
             }
             entry<Routes.Profile> {
                 ProfileScreen()
             }
-            entry<Routes.Detail> { key ->
-                DetailScreen(id = key.id) {
-                    tabBackStack.navigateBack()
-                }
-            }
+
         },
         transitionSpec = { myTransitionScreen() },
         popTransitionSpec = {myTransitionScreen(true)},

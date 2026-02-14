@@ -10,28 +10,6 @@ import androidx.navigation3.runtime.NavKey
  * Created: 08/12/2025
  */
 
-/*fun NavBackStack<NavKey>.navigateTo(screen: NavKey){
-    add(screen)
-}
-
-fun NavBackStack<NavKey>.navigateBack(){
-    if (isEmpty()) return
-    removeLastOrNull()
-}
-
-fun NavBackStack<NavKey>.navigateBackTo(screen: NavKey){
-    // Comprobamos que la pila no este vacía
-    if (isEmpty()) return
-
-    // Comprobamos que la pantalla a la que queremos volver se encuentra en la pila
-    if (screen !in this) return
-
-    // Recorremos la pila eliminando las pantallas almacenadas hasta encontrar la que buscamos
-    while (isNotEmpty() && last() != screen){
-        removeLastOrNull()
-    }
-}*/
-
 /**
  * Extensión genérica para navegar a una nueva pantalla (Push)
  */
@@ -58,3 +36,18 @@ fun <T : NavKey> NavBackStack<T>.navigateBackTo(screen: T) {
         this.removeLastOrNull()
     }
 }
+
+/** Función de extensión para resetear la pila (necesaria para el requisito del botón atrás)
+* Limpia toda la pila y establece una nueva raíz.
+* Ideal para pasar de Login a Home.
+*/
+fun <T : NavKey> NavBackStack<T>.setAll(screen: T) {
+    this.clear()
+    this.add(screen)
+}
+
+/**
+ * Devuelve la pantalla que está en la cima de la pila
+ */
+val <T: NavKey> NavBackStack<T>.currentRoute: T?
+    get() = this.lastOrNull()
